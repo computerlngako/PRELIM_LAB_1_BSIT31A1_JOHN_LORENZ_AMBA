@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    var student = ViewBag.Student as YourProjectNamespace.Models.Student;
+    var students = ViewBag.Students as List<YourProjectNamespace.Models.Student>;
+}
+
+<h2>Student Info</h2>
+<p>Student Name: @ViewBag.StudentName</p>
+<p>Score: @ViewBag.Score</p>
+<p>Grade: @ViewBag.Grade</p>
+<p>Passed? @ViewBag.IsPassed</p>
+<p>Message: @ViewBag.Message</p>
+<p>Exam Date: @ViewBag.ExamDate</p>
+
+<h2>Courses</h2>
+<p>Courses Taken: @ViewBag.Courses</p>
+<p>Number of Courses: @ViewBag.CourseCount</p>
+
+<h2>Fees</h2>
+<p>Tuition Fee: @ViewBag.TuitionFee</p>
+<p>Net Fee after Discount: @ViewBag.NetFee</p>
+
+<h2>Date</h2>
+<p>Today is: @ViewBag.Today</p>
+
+<h2>Student Object</h2>
+<p>@student.Name - @student.Age - @student.Course</p>
+
+<h2>All Students</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Course</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var stud in students)
+        {
+            <tr>
+                <td>@stud.Name</td>
+                <td>@stud.Age</td>
+                <td>@stud.Course</td>
+            </tr>
+        }
+    </tbody>
+</table>
